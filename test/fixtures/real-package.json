@@ -1,0 +1,10 @@
+{
+  "name": "plan-explain",
+  "version": "0.1.0",
+  "private": true,
+  "description": "本地 Terraform plan 人话翻译器（M0 骨架）",
+  "scripts": {
+    "test": "node --test",
+    "check": "node --check bin/planx.js && node --check src/plan.js && node --check src/classify.js && node --check src/risk.js && node --check src/report.js && node --check src/cli.js"
+  }
+}

@@ -1,0 +1,14 @@
+# K8sOps Agent 非敏感配置
+# 对应 NFR-SEC-01（白名单）/ NFR-SEC-06（循环上限）/ NFR-RES-03（并发）
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: k8sops-config
+  namespace: k8sops-system
+data:
+  LOG_LEVEL: "INFO"
+  CHECKPOINT_BACKEND: "memory"          # 本地测试用 memory；生产改 postgresql 并配置 PG_DSN
+  MAX_REACT_STEPS: "8"                  # ReAct 循环上限，防死循环
+  MAX_TOOL_CALLS: "20"                  # 单次诊断工具调用上限
+  MAX_LLM_CALLS: "12"                   # 单次诊断 LLM 调用上限（费用治理）
+  ALLOWED_NAMESPACES: "default,demo-app,k8sops-system"   # 允许写操作的 namespace

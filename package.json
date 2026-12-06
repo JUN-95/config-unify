@@ -1,0 +1,10 @@
+{
+  "name": "config-unify",
+  "version": "0.1.0",
+  "private": true,
+  "description": "本地 YAML / JSON / TOML 格式统一器（保序、注释归属、check、diff）",
+  "scripts": {
+    "test": "node --test",
+    "check": "node --check bin/cfguni.js && node --check src/parsers/index.js && node --check src/normalize.js && node --check src/emitters/index.js && node --check src/convert.js && node --check src/diff.js && node --check src/cli.js"
+  }
+}
